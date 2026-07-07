@@ -1,0 +1,442 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, "Microsoft YaHei", sans-serif;
+    color: #f9fafb;
+    background:
+        radial-gradient(circle at top left, rgba(99, 102, 241, 0.35), transparent 36%),
+        radial-gradient(circle at bottom right, rgba(236, 72, 153, 0.28), transparent 36%),
+        linear-gradient(135deg, #020617, #111827 45%, #1e1b4b);
+}
+
+a {
+    color: inherit;
+}
+
+.page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+}
+
+.tag {
+    display: inline-block;
+    margin: 0 0 18px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(99, 102, 241, 0.16);
+    border: 1px solid rgba(129, 140, 248, 0.42);
+    color: #c7d2fe;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+.desc {
+    margin: 22px 0;
+    color: #cbd5e1;
+    font-size: 17px;
+    line-height: 1.85;
+}
+
+.actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 32px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 148px;
+    padding: 14px 24px;
+    border-radius: 999px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 800;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn.primary {
+    color: #ffffff;
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    box-shadow: 0 14px 34px rgba(99, 102, 241, 0.34);
+}
+
+.btn.secondary {
+    color: #e5e7eb;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.btn.secondary:hover {
+    box-shadow: 0 14px 34px rgba(15, 23, 42, 0.28);
+}
+
+/* 首页 */
+
+.hero-card {
+    width: 100%;
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
+    align-items: center;
+    padding: 56px;
+    border-radius: 34px;
+    background: rgba(15, 23, 42, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.36);
+    backdrop-filter: blur(18px);
+}
+
+.hero-text h1 {
+    margin: 0;
+    font-size: 52px;
+    line-height: 1.12;
+    letter-spacing: -1px;
+}
+
+.hero-image-card {
+    position: relative;
+    padding: 14px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.38), rgba(236, 72, 153, 0.32));
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+}
+
+.hero-image-card img {
+    display: block;
+    width: 100%;
+    height: 460px;
+    object-fit: cover;
+    border-radius: 24px;
+}
+
+.image-caption {
+    position: absolute;
+    left: 32px;
+    right: 32px;
+    bottom: 32px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    background: rgba(2, 6, 23, 0.64);
+    color: white;
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.image-caption span {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 13px;
+    opacity: 0.78;
+}
+
+.image-caption strong {
+    font-size: 16px;
+}
+
+/* 个人介绍页 */
+
+.profile-layout {
+    width: 100%;
+    max-width: 1180px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 32px;
+    align-items: stretch;
+}
+
+.profile-main-card,
+.calculator-card,
+.request-card,
+.error-card,
+.terminal-card {
+    border-radius: 30px;
+    background: rgba(15, 23, 42, 0.74);
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    box-shadow: 0 28px 80px rgba(0, 0, 0, 0.34);
+    backdrop-filter: blur(18px);
+}
+
+.profile-main-card {
+    padding: 46px;
+}
+
+.profile-main-card h1,
+.calculator-card h1 {
+    margin: 0;
+    font-size: 46px;
+    line-height: 1.14;
+    letter-spacing: -0.8px;
+}
+
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 28px 0 32px;
+}
+
+.skill-tags span {
+    padding: 9px 13px;
+    border-radius: 999px;
+    color: #dbeafe;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(96, 165, 250, 0.28);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 22px;
+}
+
+.project-card {
+    padding: 20px;
+    border-radius: 22px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.project-card h3 {
+    margin: 0 0 10px;
+    color: #ffffff;
+    font-size: 18px;
+}
+
+.project-card p {
+    margin: 0;
+    color: #cbd5e1;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.terminal-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.terminal-header {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    height: 44px;
+    padding: 0 18px;
+    background: rgba(2, 6, 23, 0.72);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.dot.red {
+    background: #fb7185;
+}
+
+.dot.yellow {
+    background: #facc15;
+}
+
+.dot.green {
+    background: #4ade80;
+}
+
+.terminal-card pre,
+.request-card pre {
+    margin: 0;
+    padding: 26px;
+    overflow-x: auto;
+    color: #bbf7d0;
+    font-size: 15px;
+    line-height: 1.72;
+}
+
+.terminal-card code,
+.request-card code {
+    font-family: Consolas, Monaco, "Courier New", monospace;
+}
+
+/* 计算器页面 */
+
+.calculator-layout {
+    width: 100%;
+    max-width: 1120px;
+    display: grid;
+    grid-template-columns: 0.95fr 1.05fr;
+    gap: 32px;
+    align-items: stretch;
+}
+
+.calculator-card {
+    padding: 44px;
+}
+
+.calc-form {
+    display: grid;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.form-row {
+    display: grid;
+    gap: 8px;
+}
+
+.form-row label {
+    color: #e5e7eb;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.form-row input,
+.form-row select {
+    width: 100%;
+    padding: 15px 16px;
+    border-radius: 16px;
+    outline: none;
+    color: #f8fafc;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1px solid rgba(148, 163, 184, 0.26);
+    font-size: 16px;
+}
+
+.form-row input:focus,
+.form-row select:focus {
+    border-color: rgba(129, 140, 248, 0.9);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.18);
+}
+
+.calc-submit {
+    margin-top: 8px;
+    width: 100%;
+}
+
+.request-card {
+    padding-bottom: 30px;
+    overflow: hidden;
+}
+
+.request-card h2 {
+    margin: 28px 28px 12px;
+    font-size: 26px;
+}
+
+.request-card p {
+    margin: 0 28px 20px;
+    color: #cbd5e1;
+    line-height: 1.8;
+}
+
+.request-card p code {
+    color: #fde68a;
+}
+
+.check-list {
+    margin: 0 28px;
+    padding-left: 22px;
+    color: #cbd5e1;
+    line-height: 1.9;
+}
+
+.check-list li::marker {
+    color: #a78bfa;
+}
+
+/* 404 页面 */
+
+.error-card {
+    width: 100%;
+    max-width: 720px;
+    padding: 64px 48px;
+    text-align: center;
+}
+
+.error-card h1 {
+    margin: 0;
+    font-size: 122px;
+    line-height: 1;
+    letter-spacing: -5px;
+    background: linear-gradient(135deg, #818cf8, #ec4899);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.error-card h2 {
+    margin: 18px 0 0;
+    font-size: 32px;
+    color: #ffffff;
+}
+
+/* 响应式 */
+
+@media (max-width: 920px) {
+    .page {
+        padding: 24px;
+    }
+
+    .hero-card,
+    .profile-layout,
+    .calculator-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-card,
+    .profile-main-card,
+    .calculator-card {
+        padding: 32px;
+    }
+
+    .hero-text h1,
+    .profile-main-card h1,
+    .calculator-card h1 {
+        font-size: 36px;
+    }
+
+    .hero-image-card img {
+        height: 360px;
+    }
+
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .hero-image-card img {
+        height: 300px;
+    }
+
+    .error-card h1 {
+        font-size: 86px;
+    }
+}

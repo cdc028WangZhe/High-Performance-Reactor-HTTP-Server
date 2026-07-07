@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WZ Calculator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <main class="page">
+        <section class="calculator-layout">
+            <div class="calculator-card">
+                <p class="tag">POST Service · /calculate</p>
+
+                <h1>WZ Calculator</h1>
+
+                <p class="desc">
+                    这是一个基于 HTTP POST 表单提交的计算器服务。
+                    浏览器会将操作数和操作符提交到服务器，由 ReactorNet 解析请求体并返回计算结果。
+                </p>
+
+                <form class="calc-form" action="/calculate" method="POST">
+                    <div class="form-row">
+                        <label for="left">左操作数</label>
+                        <input id="left" type="text" name="left" placeholder="例如：10" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="op">操作符</label>
+                        <select id="op" name="op" required>
+                            <option value="+">+</option>
+                            <option value="-">-</option>
+                            <option value="*">*</option>
+                            <option value="/">/</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="right">右操作数</label>
+                        <input id="right" type="text" name="right" placeholder="例如：20" required>
+                    </div>
+
+                    <button class="btn primary calc-submit" type="submit">开始计算</button>
+                </form>
+
+                <div class="actions">
+                    <a class="btn secondary" href="/index.html">返回首页</a>
+                    <a class="btn secondary" href="/profile.html">WZ 个人介绍</a>
+                </div>
+            </div>
+
+            <aside class="request-card">
+                <div class="terminal-header">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+
+                <h2>HTTP Request Preview</h2>
+
+                <pre><code>POST /calculate HTTP/1.1
+Content-Type: application/x-www-form-urlencoded
+
+left=10&amp;op=%2B&amp;right=20</code></pre>
+
+                <p>
+                    服务端会解析请求体，提取 <code>left</code>、<code>op</code>、<code>right</code>，
+                    完成合法性检查后返回计算结果。
+                </p>
+
+                <ul class="check-list">
+                    <li>检查操作数是否为合法数字</li>
+                    <li>检查操作符是否为 +、-、*、/</li>
+                    <li>除法时检查除数不能为 0</li>
+                    <li>返回 text/html 或 text/plain 计算结果</li>
+                </ul>
+            </aside>
+        </section>
+    </main>
+</body>
+</html>

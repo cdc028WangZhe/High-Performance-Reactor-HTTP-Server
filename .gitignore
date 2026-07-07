@@ -1,0 +1,10 @@
+build/
+*.log
+run.log
+server.log
+core
+core.*
+.vscode/
+.idea/
+.DS_Store
+log.txt
